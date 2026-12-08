@@ -8,14 +8,14 @@ namespace ReconAndDiscovery.Missions;
 
 public class IncidentWorker_CrashedShip : IncidentWorker
 {
-    private static readonly IntRange TimeoutDaysRange = new IntRange(6, 10);
+    private static readonly IntRange TimeoutDaysRange = new(6, 10);
 
     protected override bool CanFireNowSub(IncidentParms parms)
     {
         return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
     }
 
-    private List<Thing> GenerateRewards()
+    private static List<Thing> GenerateRewards()
     {
         var value = default(ThingSetMakerParams);
         value.techLevel = TechLevel.Spacer;

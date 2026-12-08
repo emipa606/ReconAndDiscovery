@@ -13,13 +13,13 @@ public class JobDriver_TakeBodyToOsirisCasket : JobDriver
 
     public JobDriver_TakeBodyToOsirisCasket()
     {
-        rotateToFace = TargetIndex.B;
+        rotateToFace = GraveIndex;
     }
 
-    private Corpse Corpse => (Corpse)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Corpse Corpse => (Corpse)pawn.CurJob.GetTarget(CorpseIndex).Thing;
 
     private Building_CryptosleepCasket Casket =>
-        (Building_CryptosleepCasket)pawn.CurJob.GetTarget(TargetIndex.B).Thing;
+        (Building_CryptosleepCasket)pawn.CurJob.GetTarget(GraveIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -28,13 +28,13 @@ public class JobDriver_TakeBodyToOsirisCasket : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A);
-        yield return Toils_Reserve.Reserve(TargetIndex.B);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
-        yield return Toils_Haul.StartCarryThing(TargetIndex.A);
-        yield return Toils_Haul.CarryHauledThingToCell(TargetIndex.B);
-        yield return Toils_Haul.DepositHauledThingInContainer(TargetIndex.B, TargetIndex.A);
-        yield return Toils_Reserve.Release(TargetIndex.A);
-        yield return Toils_Reserve.Release(TargetIndex.B);
+        yield return Toils_Reserve.Reserve(CorpseIndex);
+        yield return Toils_Reserve.Reserve(GraveIndex);
+        yield return Toils_Goto.GotoThing(CorpseIndex, PathEndMode.ClosestTouch);
+        yield return Toils_Haul.StartCarryThing(CorpseIndex);
+        yield return Toils_Haul.CarryHauledThingToCell(GraveIndex);
+        yield return Toils_Haul.DepositHauledThingInContainer(GraveIndex, CorpseIndex);
+        yield return Toils_Reserve.Release(CorpseIndex);
+        yield return Toils_Reserve.Release(GraveIndex);
     }
 }

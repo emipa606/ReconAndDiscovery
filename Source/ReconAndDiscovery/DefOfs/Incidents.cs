@@ -3,7 +3,7 @@
 namespace ReconAndDiscovery.DefOfs;
 
 [DefOf]
-public class Incidents
+public static class Incidents
 {
     public static IncidentDef RD_RaidEnemyQuest;
     public static IncidentDef RD_DiscoveredStargate;

@@ -9,11 +9,11 @@ namespace ReconAndDiscovery.Maps;
 
 public static class MapGenUtility
 {
-    private static readonly List<IntVec3> DoorPosList = new();
+    private static readonly List<IntVec3> DoorPosList = [];
 
     private static List<ThingStuffPair> weapons;
 
-    private static readonly List<GenStepDef> customGenSteps = new();
+    private static readonly List<GenStepDef> customGenSteps = [];
 
     public static void AddGenStep(GenStepDef step)
     {
@@ -59,12 +59,8 @@ public static class MapGenUtility
             rs.wallMaterial = BaseGenUtility.RandomCheapWallStuff(faction);
         }
 
-        rs.floorMaterial ??= BaseGenUtility.CorrespondingTerrainDef(rs.wallMaterial, true);
-
-        if (rs.floorMaterial == null)
-        {
-            rs.floorMaterial = BaseGenUtility.RandomBasicFloorDef(Faction.OfMechanoids);
-        }
+        rs.floorMaterial ??= BaseGenUtility.CorrespondingTerrainDef(rs.wallMaterial, true) ??
+                             BaseGenUtility.RandomBasicFloorDef(Faction.OfMechanoids);
 
         TileArea(map, rect, rs.floorMaterial, rs.floorChance);
         MakeLongWall(new IntVec3(rect.minX, 1, rect.minZ), map, rect.Width, true, rs.wallS, rs.wallMaterial);
@@ -122,12 +118,8 @@ public static class MapGenUtility
             rp.wallStuff = BaseGenUtility.RandomCheapWallStuff(faction);
         }
 
-        rp.floorDef ??= BaseGenUtility.CorrespondingTerrainDef(rp.wallStuff, true);
-
-        if (rp.floorDef == null)
-        {
-            rp.floorDef = BaseGenUtility.RandomBasicFloorDef(Faction.OfMechanoids);
-        }
+        rp.floorDef ??= BaseGenUtility.CorrespondingTerrainDef(rp.wallStuff, true) ??
+                        BaseGenUtility.RandomBasicFloorDef(Faction.OfMechanoids);
 
         var resolveParams = rp;
         resolveParams.rect = new CellRect(rp.rect.minX, rp.rect.minZ, 1, rp.rect.Height);

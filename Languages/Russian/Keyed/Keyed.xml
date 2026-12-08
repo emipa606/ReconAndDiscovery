@@ -85,6 +85,7 @@
   <RD_QuestQuakesBaseChance>Землетрясения из-за неисправного генератора</RD_QuestQuakesBaseChance>
   <RD_QuestRadiationBaseChance>Радиационный квест</RD_QuestRadiationBaseChance>
   <RD_SeraphitesLabBaseChance>Квест "Серафиты</RD_SeraphitesLabBaseChance>
+  <RD_EnablePeaceTalks>Включить мирные переговоры</RD_EnablePeaceTalks>
   <RD_PeaceTalksBaseChance>Мирные переговоры</RD_PeaceTalksBaseChance>
   <RD_VerboseLogging>Подробное протоколирование</RD_VerboseLogging>
   <RD_VerboseLoggingTooltip>Дополнительное протоколирование для отладки</RD_VerboseLoggingTooltip>

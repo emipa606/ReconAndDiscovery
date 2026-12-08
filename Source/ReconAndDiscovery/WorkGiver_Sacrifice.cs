@@ -17,9 +17,9 @@ public class WorkGiver_Sacrifice : WorkGiver_Scanner
         return 0f;
     }
 
-    public override bool HasJobOnThing(Pawn pawn, Thing psionicEmanator, bool forced = false)
+    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (psionicEmanator is not Building building_PsionicEmanator)
+        if (t is not Building building_PsionicEmanator)
         {
             return false;
         }
@@ -49,14 +49,15 @@ public class WorkGiver_Sacrifice : WorkGiver_Scanner
         }
 
         LocalTargetInfo victim = null;
-        foreach (var possibleVictim in pawn.Map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.Slaughter))
+        foreach (var possibleVictim in pawn.Map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.Slaughter)
+                     .Select(d => d.target))
         {
-            if (!pawn.CanReserve(possibleVictim.target, 1, 1, null, forced))
+            if (!pawn.CanReserve(possibleVictim, 1, 1, null, forced))
             {
                 continue;
             }
 
-            victim = possibleVictim.target;
+            victim = possibleVictim;
             break;
         }
 

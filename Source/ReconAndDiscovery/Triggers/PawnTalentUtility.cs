@@ -31,11 +31,7 @@ public static class PawnTalentUtility
                     continue;
                 }
 
-                if (pawn == null)
-                {
-                    pawn = pawn2;
-                }
-                else if (pawn.story.traits.DegreeOfTrait(TraitDef.Named("PsychicSensitivity")) < num)
+                if (pawn == null || pawn.story.traits.DegreeOfTrait(TraitDef.Named("PsychicSensitivity")) < num)
                 {
                     pawn = pawn2;
                 }

@@ -38,10 +38,7 @@ public class JobDriver_LayDown_Scyther : JobDriver_LayDown
             var firstBuilding = GetActor().Position.GetFirstBuilding(GetActor().Map);
             if (firstBuilding is Building_Bed)
             {
-                //TODO: check if it works
                 JobMaker.MakeJob(JobDefOf.LayDown, firstBuilding);
-
-                //base.GetActor().jobs.curDriver.layingDown = 2;
             }
         };
         toil.tickAction = delegate

@@ -13,7 +13,7 @@ public class ActivatedAction_PsionicLandmine : ActivatedAction
         bestPsychic = PawnTalentUtility.FindBestPsychic(GetEffectArea(activatedBy.Position), map);
         var diaNode =
             new DiaNode("RD_PsionicLandmine"
-                .Translate()); //A psionic landmine in the room generates a short-range psychic shock!"); //"A psionic landmine in the room generates a short-range psychic shock!"
+                .Translate()); //A psionic landmine in the room generates a short-range psychic shock!"; //"A psionic landmine in the room generates a short-range psychic shock!"
         if (bestPsychic != null)
         {
             if (bestPsychic.story.traits.DegreeOfTrait(TraitDef.Named("PsychicSensitivity")) == 2)
@@ -95,7 +95,6 @@ public class ActivatedAction_PsionicLandmine : ActivatedAction
 
         IEnumerable<IntVec3> cells = actionTrigger.Cells;
         var center = cells.RandomElement();
-        //TODO: check if it works
         GenExplosion.DoExplosion(center, map, 2f, DamageDefOf.Flame, null, -1, -1f, null, null, null, null,
             ThingDefOf.ChunkSlagSteel, 0.4f, 1, null, null, 0, true);
     }

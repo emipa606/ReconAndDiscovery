@@ -6,4 +6,66 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="ReconAndDiscovery/ReconAndDiscovery.csproj" />
+  <Folder Name="/XML/1.7/Defs/Hediffs/">
+    <File Path="../1.7/Defs/Hediffs/Hediffs.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Traits/">
+    <File Path="../1.7/Defs/Traits/Traits.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Thoughts/">
+    <File Path="../1.7/Defs/Thoughts/Thoughts_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Sites/">
+    <File Path="../1.7/Defs/Sites/Site_Crash.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Festival.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Hologram.xml" />
+    <File Path="../1.7/Defs/Sites/Site_MigratingHerd.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Osiris.xml" />
+    <File Path="../1.7/Defs/Sites/Site_PsiUpgrade.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Quakes.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Radioactive.xml" />
+    <File Path="../1.7/Defs/Sites/Site_RDNanites.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Seraphites.xml" />
+    <File Path="../1.7/Defs/Sites/Site_Talks.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Jobs/">
+    <File Path="../1.7/Defs/Jobs/Jobs_Extra.xml" />
+    <File Path="../1.7/Defs/Jobs/Jobs.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Work/">
+    <File Path="../1.7/Defs/Work/WorkGivers.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Actions/">
+    <File Path="../1.7/Defs/Actions/MainQuestActions.xml" />
+    <File Path="../1.7/Defs/Actions/RandomRoomActions.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/GameConditions/">
+    <File Path="../1.7/Defs/GameConditions/GameConditions.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/MapGenerators/">
+    <File Path="../1.7/Defs/MapGenerators/MapGenerators.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Things/">
+    <File Path="../1.7/Defs/Things/Buildings.xml" />
+    <File Path="../1.7/Defs/Things/OsirisAI.xml" />
+    <File Path="../1.7/Defs/Things/Seraphites.xml" />
+    <File Path="../1.7/Defs/Things/SpecialThings.xml" />
+    <File Path="../1.7/Defs/Things/Things_Animate.xml" />
+    <File Path="../1.7/Defs/Things/Things_Items.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Keyed.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Incidents/">
+    <File Path="../1.7/Defs/Incidents/Incidents.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Rules/">
+    <File Path="../1.7/Defs/Rules/Rules.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/WorldObjects/">
+    <File Path="../1.7/Defs/WorldObjects/WorldObjects.xml" />
+  </Folder>
 </Solution>

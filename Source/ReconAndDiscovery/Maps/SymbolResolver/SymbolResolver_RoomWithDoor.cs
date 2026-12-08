@@ -10,7 +10,7 @@ public class SymbolResolver_RoomWithDoor : RimWorld.BaseGen.SymbolResolver
     {
         if (rp.TryGetCustom("hasDoor", out char[] array))
         {
-            if (rp.rect.Width < 3 && rp.rect.Height < 3)
+            if (rp.rect is { Width: < 3, Height: < 3 })
             {
                 return;
             }
@@ -20,32 +20,30 @@ public class SymbolResolver_RoomWithDoor : RimWorld.BaseGen.SymbolResolver
             while (i < array.Length)
             {
                 var c = array[i];
+                i++;
                 switch (c)
                 {
                     case 'N':
                         resolveParams.thingRot = Rot4.North;
                         resolveParams.rect = new CellRect(rp.rect.minX + 1, rp.rect.maxZ, rp.rect.Width - 2, 1);
-                        goto IL_1AA;
+                        break;
                     case 'S':
                         resolveParams.thingRot = Rot4.South;
                         resolveParams.rect = new CellRect(rp.rect.minX + 1, rp.rect.minZ, rp.rect.Width - 2, 1);
-                        goto IL_1AA;
+                        break;
                     case 'E':
                         resolveParams.thingRot = Rot4.East;
                         resolveParams.rect = new CellRect(rp.rect.maxX, rp.rect.minZ + 1, 1, rp.rect.Height - 2);
-                        goto IL_1AA;
+                        break;
                     case 'W':
                         resolveParams.thingRot = Rot4.West;
                         resolveParams.rect = new CellRect(rp.rect.minX, rp.rect.minZ + 1, 1, rp.rect.Height - 2);
-                        goto IL_1AA;
+                        break;
+                    default:
+                        continue;
                 }
 
-                IL_1BB:
-                i++;
-                continue;
-                IL_1AA:
                 BaseGen.symbolStack.Push("wallDoor", resolveParams);
-                goto IL_1BB;
             }
         }
 

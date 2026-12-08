@@ -23,27 +23,25 @@ public class SitePartWorker_MedicalEmergency : SitePartWorker
             return;
         }
 
+        for (var i = 0; i < maxPawns; i++)
         {
-            for (var i = 0; i < maxPawns; i++)
+            if (!RCellFinder.TryFindRandomCellNearTheCenterOfTheMapWith(
+                    x => x.Standable(map) && x.Fogged(map) && x.GetRoom(map).CellCount >= 2, map, out var intVec))
             {
-                if (!RCellFinder.TryFindRandomCellNearTheCenterOfTheMapWith(
-                        x => x.Standable(map) && x.Fogged(map) && x.GetRoom(map).CellCount >= 2, map, out var intVec))
-                {
-                    continue;
-                }
-
-                var request = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, faction,
-                    PawnGenerationContext.NonPlayer, -1, false, false, false, false, true, 20f, false,
-                    true, true, false);
-                var pawn = PawnGenerator.GeneratePawn(request);
-                list.Add(pawn);
-                HealthUtility.DamageUntilDowned(pawn);
-                var intVec2 = CellFinder.RandomSpawnCellForPawnNear(intVec, map, 18);
-                GenSpawn.Spawn(pawn, intVec2, map, Rot4.Random);
+                continue;
             }
 
-            var lordJob = new LordJob_DefendBase(faction, baseCenter, 0);
-            LordMaker.MakeNewLord(faction, lordJob, map, list);
+            var request = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, faction,
+                PawnGenerationContext.NonPlayer, -1, false, false, false, false, true, 20f, false,
+                true, true, false);
+            var pawn = PawnGenerator.GeneratePawn(request);
+            list.Add(pawn);
+            HealthUtility.DamageUntilDowned(pawn);
+            var intVec2 = CellFinder.RandomSpawnCellForPawnNear(intVec, map, 18);
+            GenSpawn.Spawn(pawn, intVec2, map, Rot4.Random);
         }
+
+        var lordJob = new LordJob_DefendBase(faction, baseCenter, 0);
+        LordMaker.MakeNewLord(faction, lordJob, map, list);
     }
 }

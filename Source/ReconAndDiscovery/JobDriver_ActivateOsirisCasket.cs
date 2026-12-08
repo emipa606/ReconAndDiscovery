@@ -12,10 +12,10 @@ public class JobDriver_ActivateOsirisCasket : JobDriver
 
     public JobDriver_ActivateOsirisCasket()
     {
-        rotateToFace = TargetIndex.A;
+        rotateToFace = CasketIndex;
     }
 
-    private OsirisCasket Casket => (OsirisCasket)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private OsirisCasket Casket => (OsirisCasket)pawn.CurJob.GetTarget(CasketIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -24,8 +24,8 @@ public class JobDriver_ActivateOsirisCasket : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
+        yield return Toils_Reserve.Reserve(CasketIndex);
+        yield return Toils_Goto.GotoThing(CasketIndex, PathEndMode.ClosestTouch);
         var tFuel = new Toil
         {
             defaultCompleteMode = ToilCompleteMode.Instant
@@ -37,7 +37,7 @@ public class JobDriver_ActivateOsirisCasket : JobDriver
         var t2 = Toils_General.Wait(6000);
         t2.AddFailCondition(() => !Casket.GetComp<CompPowerTrader>().PowerOn);
         t2.initAction = delegate { Casket.Map.weatherManager.TransitionTo(WeatherDef.Named("RainyThunderstorm")); };
-        t2 = t2.WithProgressBar(TargetIndex.A, () => (6000f - ticksLeftThisToil) / 6000f);
+        t2 = t2.WithProgressBar(CasketIndex, () => (6000f - ticksLeftThisToil) / 6000f);
         yield return t2;
         yield return new Toil
         {
@@ -58,6 +58,6 @@ public class JobDriver_ActivateOsirisCasket : JobDriver
                 Find.Storyteller.incidentQueue.Add(qi);
             }
         };
-        yield return Toils_Reserve.Release(TargetIndex.A);
+        yield return Toils_Reserve.Release(CasketIndex);
     }
 }

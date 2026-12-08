@@ -13,7 +13,7 @@ public class IncidentWorker_SeraphitesQuest : IncidentWorker
         return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
     }
 
-    private bool CanFindVisitor(Map map, out Pawn pawn)
+    private static bool CanFindVisitor(Map map, out Pawn pawn)
     {
         pawn = null;
         var source = from p in map.mapPawns.AllPawnsSpawned
@@ -29,7 +29,7 @@ public class IncidentWorker_SeraphitesQuest : IncidentWorker
         return true;
     }
 
-    private bool CanFindLuciferiumAddict(Map map, out Pawn pawn)
+    private static bool CanFindLuciferiumAddict(Map map, out Pawn pawn)
     {
         pawn = null;
         foreach (var pawn2 in map.mapPawns.FreeColonists)

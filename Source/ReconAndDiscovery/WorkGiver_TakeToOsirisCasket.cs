@@ -11,7 +11,7 @@ public class WorkGiver_TakeToOsirisCasket : WorkGiver_Scanner
 
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Corpse);
 
-    private Building_CryptosleepCasket FindCasket(Pawn p)
+    private static Building_CryptosleepCasket FindCasket(Pawn p)
     {
         var enumerable = from def in DefDatabase<ThingDef>.AllDefs
             where typeof(OsirisCasket).IsAssignableFrom(def.thingClass)

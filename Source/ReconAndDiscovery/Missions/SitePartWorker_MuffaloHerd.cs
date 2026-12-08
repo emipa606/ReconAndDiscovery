@@ -13,9 +13,8 @@ public class SitePartWorker_MuffaloHerd : SitePartWorker
 
     private bool spawned;
 
-    private void QueueFactionArrival(Faction faction, Map map)
+    private static void QueueFactionArrival(Faction faction, Map map)
     {
-        //TODO: check if it works
         var incidentParms = StorytellerUtility.DefaultParmsNow(IncidentCategories.FactionArrival, map);
         incidentParms.forced = true;
         if (RCellFinder.TryFindRandomPawnEntryCell(out var spawnCenter, map, 0f, false, v => v.Standable(map)))
@@ -38,7 +37,7 @@ public class SitePartWorker_MuffaloHerd : SitePartWorker
         Find.Storyteller.incidentQueue.Add(qi);
     }
 
-    private void QueueArrivals(Map map)
+    private static void QueueArrivals(Map map)
     {
         var list = (from f in Find.FactionManager.AllFactionsVisible
             where f != Faction.OfPlayer && f.def.techLevel == TechLevel.Neolithic
@@ -57,7 +56,7 @@ public class SitePartWorker_MuffaloHerd : SitePartWorker
         }
     }
 
-    private void MakeMuffalo(Map map)
+    private static void MakeMuffalo(Map map)
     {
         var num = Rand.RangeInclusive(80, 150);
         for (var i = 0; i < num; i++)

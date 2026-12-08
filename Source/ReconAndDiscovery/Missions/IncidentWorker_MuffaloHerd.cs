@@ -51,7 +51,7 @@ public class IncidentWorker_MuffaloHerd : IncidentWorker
             }
 
             text = "RD_YourCaravanSpottedMuffaloMigration"
-                .Translate(); //"Your caravan has spotted a huge muffalo migration!";
+                .Translate();
         }
 
         if (planetTile.tileId is 0 or -1)

@@ -12,7 +12,7 @@ public class WorkGiver_LoadIntoEmitter : WorkGiver_Scanner
 
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForDef(ThingDef.Named("RD_HoloDisk"));
 
-    private HoloEmitter FindEmitter(Pawn p)
+    private static HoloEmitter FindEmitter(Pawn p)
     {
         var enumerable = from def in DefDatabase<ThingDef>.AllDefs
             where typeof(HoloEmitter).IsAssignableFrom(def.thingClass)

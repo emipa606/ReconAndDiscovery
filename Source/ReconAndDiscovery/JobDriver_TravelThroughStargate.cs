@@ -10,10 +10,10 @@ public class JobDriver_TravelThroughStargate : JobDriver
 
     public JobDriver_TravelThroughStargate()
     {
-        rotateToFace = TargetIndex.A;
+        rotateToFace = StargateIndex;
     }
 
-    private Building Stargate => (Building)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Building Stargate => (Building)pawn.CurJob.GetTarget(StargateIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -22,7 +22,7 @@ public class JobDriver_TravelThroughStargate : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
+        yield return Toils_Goto.GotoThing(StargateIndex, PathEndMode.ClosestTouch);
         yield return new Toil
         {
             defaultCompleteMode = ToilCompleteMode.Instant,

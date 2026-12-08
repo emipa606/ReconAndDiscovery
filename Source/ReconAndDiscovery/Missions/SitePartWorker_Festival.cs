@@ -26,7 +26,7 @@ public class SitePartWorker_Festival : SitePartWorker
         }
     }
 
-    private List<Pawn> SpawnPawns(IncidentParms parms)
+    private static List<Pawn> SpawnPawns(IncidentParms parms)
     {
         var map = parms.target as Map;
         RaD_Mod.LogMessage($"Spawning pawns for {parms.faction.Name}");
@@ -44,7 +44,7 @@ public class SitePartWorker_Festival : SitePartWorker
         return list;
     }
 
-    private void MakeTradeCaravan(Faction faction, IntVec3 spot, Map map)
+    private static void MakeTradeCaravan(Faction faction, IntVec3 spot, Map map)
     {
         var incidentParms = Find.Storyteller.storytellerComps[0]
             .GenerateParms(IncidentCategories.OrbitalVisitor, map);
@@ -59,20 +59,17 @@ public class SitePartWorker_Festival : SitePartWorker
 
         foreach (var pawn in list)
         {
-            if (pawn.needs?.food != null)
-            {
-                pawn.needs.food.CurLevel = pawn.needs.food.MaxLevel;
-            }
+            pawn.needs?.food?.CurLevel = pawn.needs.food.MaxLevel;
         }
 
-        foreach (var pawn in list)
+        foreach (var kind in list.Select(p => p.TraderKind))
         {
-            if (pawn.TraderKind == null)
+            if (kind == null)
             {
                 continue;
             }
 
-            incidentParms.traderKind = pawn.TraderKind;
+            incidentParms.traderKind = kind;
             break;
         }
 
@@ -96,7 +93,7 @@ public class SitePartWorker_Festival : SitePartWorker
         MakeTradeCaravan(hostFaction, spot, map);
     }
 
-    private void MakePartyGroups(Map map)
+    private static void MakePartyGroups(Map map)
     {
         var list = (from t in map.listerThings.AllThings
             where t.def.IsTable
@@ -107,8 +104,8 @@ public class SitePartWorker_Festival : SitePartWorker
         }
 
         var thing = list.RandomElement();
-        var unused = thing.Position;
-        // Seems like somethings missing here
+        _ = thing.Position;
+        // Seems like something's missing here
     }
 
     public override void PostMapGenerate(Map map)

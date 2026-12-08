@@ -13,12 +13,12 @@ public class JobDriver_SacrificeAtAltar : JobDriver
 
     public JobDriver_SacrificeAtAltar()
     {
-        rotateToFace = TargetIndex.B;
+        rotateToFace = AnimalIndex;
     }
 
-    private Pawn Animal => (Pawn)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Pawn Animal => (Pawn)pawn.CurJob.GetTarget(AnimalIndex).Thing;
 
-    private Building Altar => (Building)pawn.CurJob.GetTarget(TargetIndex.B).Thing;
+    private Building Altar => (Building)pawn.CurJob.GetTarget(AnimalIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -28,13 +28,13 @@ public class JobDriver_SacrificeAtAltar : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A);
-        yield return Toils_Reserve.Reserve(TargetIndex.B);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
-        yield return Toils_Haul.StartCarryThing(TargetIndex.A);
-        yield return Toils_Haul.CarryHauledThingToCell(TargetIndex.B);
+        yield return Toils_Reserve.Reserve(AnimalIndex);
+        yield return Toils_Reserve.Reserve(AnimalIndex);
+        yield return Toils_Goto.GotoThing(AnimalIndex, PathEndMode.ClosestTouch);
+        yield return Toils_Haul.StartCarryThing(AnimalIndex);
+        yield return Toils_Haul.CarryHauledThingToCell(AnimalIndex);
         yield return Toils_General.Wait(1500)
-            .WithProgressBar(TargetIndex.B, () => 1f - (1f * ticksLeftThisToil / 1500f));
+            .WithProgressBar(AnimalIndex, () => 1f - (1f * ticksLeftThisToil / 1500f));
         yield return new Toil
         {
             defaultCompleteMode = ToilCompleteMode.Instant,
@@ -45,6 +45,6 @@ public class JobDriver_SacrificeAtAltar : JobDriver
                 Altar.GetComp<CompPsionicEmanator>().DoPsychicShockwave();
             }
         };
-        yield return Toils_Reserve.Release(TargetIndex.B);
+        yield return Toils_Reserve.Release(AnimalIndex);
     }
 }

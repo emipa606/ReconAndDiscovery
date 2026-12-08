@@ -52,12 +52,8 @@ public class IncidentWorker_RaidStargate : IncidentWorker_RaidEnemy
             target = pawn;
         }
 
-        // TODO: Check if these parameters are correct in this raid
-        var unused = LordMaker.MakeNewLord(parms.faction, new LordJob_AssaultColony(parms.faction),
+        _ = LordMaker.MakeNewLord(parms.faction, new LordJob_AssaultColony(parms.faction),
             map, list);
-
-        // not sure what to write here instead, while commented out
-        //AvoidGridMaker.RegenerateAvoidGridsFor(parms.faction, map);
 
         LessonAutoActivator.TeachOpportunity(ConceptDefOf.EquippingWeapons,
             OpportunityType.Critical);

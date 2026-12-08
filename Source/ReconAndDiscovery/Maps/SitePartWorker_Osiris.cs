@@ -20,7 +20,6 @@ public class SitePartWorker_Osiris : SitePartWorker
         var thing = ThingMaker.MakeThing(ThingDef.Named("RD_OsirisCasket"));
         GenSpawn.Spawn(thing, loc, map);
         var osirisCasket = thing as OsirisCasket;
-        //var faction = Find.FactionManager.RandomEnemyFaction(false, false, true, TechLevel.Spacer);
         var thing2 = PawnGenerator.GeneratePawn(PawnKindDefOf.AncientSoldier,
             Find.FactionManager.RandomNonHostileFaction(false, false, true, TechLevel.Spacer));
         osirisCasket?.TryAcceptThing(thing2);

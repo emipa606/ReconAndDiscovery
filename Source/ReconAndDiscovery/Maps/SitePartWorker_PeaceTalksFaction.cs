@@ -18,7 +18,6 @@ public class SitePartWorker_PeaceTalksFaction : SitePartWorker
         map.fogGrid.ClearAllFog();
         var mapParent = Find.World.worldObjects.MapParentAt(map.Tile);
         var faction = mapParent.GetComponent<QuestComp_PeaceTalks>().Faction;
-        //TODO: check if it works
         var incidentParms = StorytellerUtility.DefaultParmsNow(IncidentCategories.FactionArrival, map);
         incidentParms.points = Mathf.Max(incidentParms.points, 250f);
         incidentParms.points *= 2f;

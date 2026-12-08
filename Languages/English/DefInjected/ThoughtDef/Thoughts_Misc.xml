@@ -1,7 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RD_ReturnedFromTheDeadGood.stages.0.label>returned from the dead</RD_ReturnedFromTheDeadGood.stages.0.label>
-  <RD_ReturnedFromTheDeadGood.stages.0.description>I died and lived to tell the tale! How cool is that?!</RD_ReturnedFromTheDeadGood.stages.0.description>
-  <RD_ReturnedFromTheDeadBad.stages.0.label>returned from the dead</RD_ReturnedFromTheDeadBad.stages.0.label>
-  <RD_ReturnedFromTheDeadBad.stages.0.description>I died. I actually died. It's all so terrifyingly fragile!</RD_ReturnedFromTheDeadBad.stages.0.description>
 </LanguageData>

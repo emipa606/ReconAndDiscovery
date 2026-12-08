@@ -7,7 +7,7 @@ namespace ReconAndDiscovery.Maps;
 
 public class SitePartWorker_Stargate : SitePartWorker
 {
-    public static readonly List<Pawn> tmpPawnsToSpawn = new List<Pawn>();
+    public static readonly List<Pawn> tmpPawnsToSpawn = [];
 
     public override void PostMapGenerate(Map map)
     {

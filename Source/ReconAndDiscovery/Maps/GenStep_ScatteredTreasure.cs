@@ -33,7 +33,6 @@ public class GenStep_ScatteredTreasure : GenStep
             if (CellFinderLoose.TryGetRandomCellWith(
                     x => x.Standable(map) && x.Fogged(map) && x.GetRoom(map).CellCount >= 2, map, 1000, out var intVec))
             {
-                // TODO: check if it works
                 GenSpawn.Spawn(thing, intVec, map, Rot4.Random);
             }
         }

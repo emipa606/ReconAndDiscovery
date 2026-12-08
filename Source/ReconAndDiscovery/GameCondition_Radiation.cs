@@ -19,7 +19,7 @@ public class GameCondition_Radiation : GameCondition
         SkyColours = new SkyColorSet(sky, shadow, overlay, 9f);
     }
 
-    private void AssignRadiationSickness(Pawn p)
+    private static void AssignRadiationSickness(Pawn p)
     {
         if (p.Faction != Faction.OfPlayer)
         {
@@ -32,7 +32,7 @@ public class GameCondition_Radiation : GameCondition
         p.health.AddHediff(HediffDef.Named("RD_RadiationSickness"));
     }
 
-    private void GiveCarcinoma(Pawn p)
+    private static void GiveCarcinoma(Pawn p)
     {
         if (!p.RaceProps.IsFlesh)
         {
@@ -85,7 +85,7 @@ public class GameCondition_Radiation : GameCondition
         RaD_Mod.LogMessage($"Added carcinoma to {p.Label}, part {bodyPartRecord.def.label}");
     }
 
-    private void Miscarry(Pawn pawn)
+    private static void Miscarry(Pawn pawn)
     {
         if (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Pregnant, true) == null)
         {
@@ -147,7 +147,7 @@ public class GameCondition_Radiation : GameCondition
                     {
                         Messages.Message(
                             "RD_PlantDiedRatiation"
-                                .Translate() //A plant has died due to radiation damage"
+                                .Translate() //A plant has died due to radiation damage
                             , MessageTypeDefOf.NegativeEvent);
                     }
                 }

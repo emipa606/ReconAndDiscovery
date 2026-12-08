@@ -42,7 +42,7 @@ public class CompHoloEmitter : ThingComp
         base.PostDeSpawn(map, mode);
     }
 
-    public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn actingPawn)
+    public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
     {
         var list = new List<FloatMenuOption>();
         if (pawn != null)
@@ -58,7 +58,7 @@ public class CompHoloEmitter : ThingComp
             return list;
         }
 
-        if (!actingPawn.story.traits.HasTrait(TraitDef.Named("RD_Holographic")))
+        if (!selPawn.story.traits.HasTrait(TraitDef.Named("RD_Holographic")))
         {
             return list;
         }
@@ -73,13 +73,13 @@ public class CompHoloEmitter : ThingComp
                     break;
                 }
 
-                if (holoEmitter.GetComp<CompHoloEmitter>().SimPawn != actingPawn)
+                if (holoEmitter.GetComp<CompHoloEmitter>().SimPawn != selPawn)
                 {
                     continue;
                 }
 
                 holoEmitter.GetComp<CompHoloEmitter>().SimPawn = null;
-                pawn = actingPawn;
+                pawn = selPawn;
                 parent.Map.areaManager.AllAreas.Remove(pawn.playerSettings.AreaRestrictionInPawnCurrentMap);
                 MakeValidAllowedZone();
                 break;

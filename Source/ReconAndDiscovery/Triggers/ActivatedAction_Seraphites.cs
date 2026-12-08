@@ -44,7 +44,7 @@ public class ActivatedAction_Seraphites : ActivatedAction
                     diaNode.text +=
                         "RD_ThinksResearchDubious".Translate(
                             activatedBy.Named(
-                                "PAWN")); //"\n{0} thinks that the research is dubious, and is concerned that any remaining samples will be dangerous.
+                                "PAWN")); //\n{0} thinks that the research is dubious, and is concerned that any remaining samples will be dangerous.
                 }
             }
 

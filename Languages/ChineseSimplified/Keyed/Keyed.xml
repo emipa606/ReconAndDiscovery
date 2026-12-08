@@ -85,6 +85,7 @@
   <RD_QuestQuakesBaseChance>发电机故障引发的地震</RD_QuestQuakesBaseChance>
   <RD_QuestRadiationBaseChance>辐射探索</RD_QuestRadiationBaseChance>
   <RD_SeraphitesLabBaseChance>塞拉弗斯任务</RD_SeraphitesLabBaseChance>
+  <RD_EnablePeaceTalks>启用和平谈判</RD_EnablePeaceTalks>
   <RD_PeaceTalksBaseChance>和平谈判</RD_PeaceTalksBaseChance>
   <RD_VerboseLogging>冗长的日志记录</RD_VerboseLogging>
   <RD_VerboseLoggingTooltip>用于调试的额外日志</RD_VerboseLoggingTooltip>

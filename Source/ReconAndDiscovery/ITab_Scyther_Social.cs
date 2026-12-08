@@ -28,12 +28,9 @@ public class ITab_Scyther_Social : ITab
                 return SelPawn;
             }
 
-            if (SelThing is not Corpse corpse)
-            {
-                throw new InvalidOperationException("Social tab on non-pawn non-corpse " + SelThing);
-            }
-
-            return corpse.InnerPawn;
+            return SelThing is not Corpse corpse
+                ? throw new InvalidOperationException("Social tab on non-pawn non-corpse " + SelThing)
+                : corpse.InnerPawn;
         }
     }
 

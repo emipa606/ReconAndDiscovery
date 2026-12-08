@@ -18,7 +18,7 @@ public class CompTeleporter : ThingComp
 
     public bool ReadyToTransport => fCharge >= 1f;
 
-    private string SaveKey => "transCharge";
+    private static string SaveKey => "transCharge";
 
     public void ResetCharge()
     {

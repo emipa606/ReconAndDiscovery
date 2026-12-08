@@ -43,7 +43,7 @@ public class IncidentWorker_Festival : IncidentWorker
         return list.Count;
     }
 
-    private List<Faction> GetFactions(Predicate<Faction> validator)
+    private static List<Faction> GetFactions(Predicate<Faction> validator)
     {
         var list = Find.FactionManager.AllFactionsVisible.ToList();
         if (list.Contains(Faction.OfPlayer))

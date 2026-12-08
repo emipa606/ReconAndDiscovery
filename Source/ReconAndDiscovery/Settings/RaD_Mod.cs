@@ -23,7 +23,7 @@ internal class RaD_Mod : Mod
         return "Recon And Discovery";
     }
 
-    private void ResetSettings()
+    private static void ResetSettings()
     {
         RaD_ModSettings.RaidEnemyQuestBaseChance = 0.0f;
         RaD_ModSettings.DiscoveredStargateBaseChance = 0.0f;
@@ -43,12 +43,13 @@ internal class RaD_Mod : Mod
         RaD_ModSettings.QuestRadiationBaseChance = 0.15f;
         RaD_ModSettings.SeraphitesLabBaseChance = 10f;
         RaD_ModSettings.PeaceTalksBaseChance = 1.5f;
+        RaD_ModSettings.PeaceTalksEnabled = false;
 
         settings.Write();
-        settings.ChangeDef();
+        RaD_ModSettings.ChangeDef();
     }
 
-    private void CreateNewSettingSlider(string label, ref float value, Listing listingStandard)
+    private static void CreateNewSettingSlider(string label, ref float value, Listing listingStandard)
     {
         var line = listingStandard.GetRect(Text.LineHeight);
         var leftHalf = line.LeftHalf().Rounded();
@@ -66,12 +67,12 @@ internal class RaD_Mod : Mod
         listingStandard.Gap(10f);
     }
 
-    public override void DoSettingsWindowContents(Rect rect)
+    public override void DoSettingsWindowContents(Rect inRect)
     {
-        settings.ChangeDef();
-        var rect2 = new Rect(rect.x, rect.y, rect.width - 30f, rect.height + 100f);
+        RaD_ModSettings.ChangeDef();
+        var rect2 = new Rect(inRect.x, inRect.y, inRect.width - 30f, inRect.height + 100f);
         var listing_Standard = new Listing_Standard();
-        Widgets.BeginScrollView(rect, ref scrollPosition, rect2);
+        Widgets.BeginScrollView(inRect, ref scrollPosition, rect2);
         listing_Standard.Begin(rect2);
         listing_Standard.Gap(10f);
         var rect3 = listing_Standard.GetRect(Text.LineHeight);
@@ -123,6 +124,7 @@ internal class RaD_Mod : Mod
             listing_Standard);
         CreateNewSettingSlider("RD_SeraphitesLabBaseChance".Translate(), ref RaD_ModSettings.SeraphitesLabBaseChance,
             listing_Standard);
+        listing_Standard.CheckboxLabeled("RD_EnablePeaceTalks".Translate(), ref RaD_ModSettings.PeaceTalksEnabled);
         CreateNewSettingSlider("RD_PeaceTalksBaseChance".Translate(), ref RaD_ModSettings.PeaceTalksBaseChance,
             listing_Standard);
         if (currentVersion != null)
@@ -136,7 +138,7 @@ internal class RaD_Mod : Mod
         listing_Standard.End();
         Widgets.EndScrollView();
         settings.Write();
-        settings.ChangeDef();
+        RaD_ModSettings.ChangeDef();
     }
 
     public static void LogMessage(string message, bool force = false)

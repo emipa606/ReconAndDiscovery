@@ -46,9 +46,6 @@ public class SymbolResolver_MakeMainAdventureTrigger : RimWorld.BaseGen.SymbolRe
             actionTrigger = source.RandomElement() as ActionTrigger;
         }
 
-        if (actionTrigger != null)
-        {
-            actionTrigger.actionDef = actionDef;
-        }
+        actionTrigger?.actionDef = actionDef;
     }
 }

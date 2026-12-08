@@ -6,7 +6,7 @@ namespace ReconAndDiscovery.Maps;
 
 public class GenStep_ScatteredManhunters : GenStep
 {
-    private FloatRange pointsRange = new FloatRange(250f, 700f);
+    private FloatRange pointsRange = new(250f, 700f);
 
     public override int SeedPart => 349640110;
 

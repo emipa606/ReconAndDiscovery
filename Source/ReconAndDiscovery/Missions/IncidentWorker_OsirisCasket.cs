@@ -8,14 +8,14 @@ namespace ReconAndDiscovery.Missions;
 
 public class IncidentWorker_OsirisCasket : IncidentWorker
 {
-    private static readonly IntRange TimeoutDaysRange = new IntRange(15, 25);
+    private static readonly IntRange TimeoutDaysRange = new(15, 25);
 
     protected override bool CanFireNowSub(IncidentParms parms)
     {
         return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
     }
 
-    private Pawn GetPsychicPawn(Map map)
+    private static Pawn GetPsychicPawn(Map map)
     {
         var pawns = from pawn in map.mapPawns.FreeColonistsSpawned
             where pawn.RaceProps.Humanlike

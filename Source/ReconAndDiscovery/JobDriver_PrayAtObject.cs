@@ -11,10 +11,10 @@ public class JobDriver_PrayAtObject : JobDriver
 
     public JobDriver_PrayAtObject()
     {
-        rotateToFace = TargetIndex.A;
+        rotateToFace = GateIndex;
     }
 
-    private Building Building => (Building)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Building Building => (Building)pawn.CurJob.GetTarget(GateIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -23,11 +23,11 @@ public class JobDriver_PrayAtObject : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A, 4, 0);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        yield return Toils_Reserve.Reserve(GateIndex, 4, 0);
+        yield return Toils_Goto.GotoThing(GateIndex, PathEndMode.Touch);
         var t2 = Toils_General.Wait(6000);
         t2.AddFailCondition(() => Building.GetComp<CompWeatherSat>() == null);
-        t2 = t2.WithEffect(EffecterDefOf.Research, TargetIndex.A);
+        t2 = t2.WithEffect(EffecterDefOf.Research, GateIndex);
         t2.tickAction = delegate
         {
             var num = 0.0002f;
@@ -50,6 +50,6 @@ public class JobDriver_PrayAtObject : JobDriver
             }
         };
         yield return t2;
-        yield return Toils_Reserve.Release(TargetIndex.A);
+        yield return Toils_Reserve.Release(GateIndex);
     }
 }

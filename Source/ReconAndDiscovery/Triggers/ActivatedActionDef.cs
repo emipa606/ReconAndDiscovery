@@ -13,7 +13,6 @@ public class ActivatedActionDef : Def
     public readonly bool hasDialog = false;
 
     public readonly List<ThingDef> spawnedThings = [];
-    private ActivatedAction actionObject;
 
     private Type activatedActionClass;
 
@@ -29,15 +28,15 @@ public class ActivatedActionDef : Def
     {
         get
         {
-            if (actionObject != null)
+            if (field != null)
             {
-                return actionObject;
+                return field;
             }
 
-            actionObject = (ActivatedAction)Activator.CreateInstance(activatedActionClass);
-            actionObject.def = this;
+            field = (ActivatedAction)Activator.CreateInstance(activatedActionClass);
+            field?.def = this;
 
-            return actionObject;
+            return field;
         }
     }
 }

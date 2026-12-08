@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using RimWorld;
-using RimWorld.BaseGen;
+﻿using RimWorld.BaseGen;
 using Verse;
 
 namespace ReconAndDiscovery.Maps;
@@ -15,18 +13,5 @@ public class GenStep_ThirdPartyRaid : GenStep
         {
             BaseGen.Generate();
         }
-    }
-
-    private void SetAllStructuresToFaction(Faction f, Map m)
-    {
-        var enumerable = from thing in m.listerThings.AllThings
-            where thing.def.IsDoor
-            select thing;
-        foreach (var thing2 in enumerable)
-        {
-            thing2.SetFaction(f);
-        }
-
-        BaseGen.Generate();
     }
 }

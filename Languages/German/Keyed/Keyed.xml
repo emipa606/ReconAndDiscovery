@@ -85,6 +85,7 @@
   <RD_QuestQuakesBaseChance>Beben durch defekten Generator</RD_QuestQuakesBaseChance>
   <RD_QuestRadiationBaseChance>Strahlen-Suche</RD_QuestRadiationBaseChance>
   <RD_SeraphitesLabBaseChance>Seraphiten Suche</RD_SeraphitesLabBaseChance>
+  <RD_EnablePeaceTalks>Friedensgespräche aktivieren</RD_EnablePeaceTalks>
   <RD_PeaceTalksBaseChance>Friedensgespräche</RD_PeaceTalksBaseChance>
   <RD_VerboseLogging>Ausführliche Protokollierung</RD_VerboseLogging>
   <RD_VerboseLoggingTooltip>Zusätzliche Protokollierung für die Fehlersuche</RD_VerboseLoggingTooltip>

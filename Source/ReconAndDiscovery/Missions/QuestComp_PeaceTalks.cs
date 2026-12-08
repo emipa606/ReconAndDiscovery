@@ -28,7 +28,7 @@ public class QuestComp_PeaceTalks : WorldObjectComp
                 return negotiator;
             }
 
-            if (parent is MapParent { Map: { } } mapParent)
+            if (parent is MapParent { Map: not null } mapParent)
             {
                 negotiator = (from p in mapParent.Map.mapPawns.AllPawnsSpawned
                     where p.Faction == requestingFaction
@@ -116,7 +116,7 @@ public class QuestComp_PeaceTalks : WorldObjectComp
             case QualityCategory.Awful:
                 num = -5;
                 text = "RD_DiplomacyAwful".Translate(playerNegotiator.Label, requestingFaction.Name,
-                    num); //"The flailing diplomatic "strategy" of {0} seemed chiefly to involve wild swings between aggression and panic, peppered liberally with lewd insults involving the negotiator for {1}'s antecedents. Your already strained relations have, understandably, worsened ({2} to relations).";
+                    num);
                 break;
             case QualityCategory.Poor:
                 num = -1;

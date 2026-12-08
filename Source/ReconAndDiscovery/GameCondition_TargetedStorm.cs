@@ -11,7 +11,7 @@ public class GameCondition_TargetedStorm : GameCondition
 {
     private const int RainDisableTicksAfterConditionEnds = 30000;
 
-    private static readonly IntRange TicksBetweenStrikes = new IntRange(250, 600);
+    private static readonly IntRange TicksBetweenStrikes = new(250, 600);
 
     private readonly int areaRadius = 5;
 
@@ -88,7 +88,7 @@ public class GameCondition_TargetedStorm : GameCondition
         return GenRadial.RadialCellsAround(target.Position, 5f, true);
     }
 
-    private bool IsGoodLocationForStrike(Map map, IntVec3 loc)
+    private static bool IsGoodLocationForStrike(Map map, IntVec3 loc)
     {
         return loc.InBounds(map) && !loc.Roofed(map) && loc.Standable(map);
     }

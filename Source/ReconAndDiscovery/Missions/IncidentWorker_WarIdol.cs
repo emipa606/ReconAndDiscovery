@@ -12,7 +12,7 @@ public class IncidentWorker_WarIdol : IncidentWorker
         return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
     }
 
-    private bool CanFindVisitor(Map map, out Pawn pawn)
+    private static bool CanFindVisitor(Map map, out Pawn pawn)
     {
         pawn = null;
         var source = from p in map.mapPawns.AllPawnsSpawned
@@ -32,7 +32,7 @@ public class IncidentWorker_WarIdol : IncidentWorker
         return result;
     }
 
-    private bool CanFindPsychic(Map map, out Pawn pawn)
+    private static bool CanFindPsychic(Map map, out Pawn pawn)
     {
         pawn = null;
         foreach (var pawn2 in map.mapPawns.FreeColonists)

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RD_BattlePrayer.label>Battle prayer</RD_BattlePrayer.label>
   <RD_BattlePrayer.description>Battle prayer</RD_BattlePrayer.description>
@@ -8,9 +8,6 @@
   <RD_PsychicAttack.description>psychic interference</RD_PsychicAttack.description>
   <RD_Anaphylaxis.label>teleport anaphylaxis</RD_Anaphylaxis.label>
   <RD_Anaphylaxis.description>teleport anaphylaxis</RD_Anaphylaxis.description>
-  <RD_Anaphylaxis.stages.0.label>painful</RD_Anaphylaxis.stages.0.label>
-  <RD_Anaphylaxis.stages.1.label>debilitating</RD_Anaphylaxis.stages.1.label>
-  <RD_Anaphylaxis.stages.2.label>fatal</RD_Anaphylaxis.stages.2.label>
   <RD_Neuro-optimised.label>neuro-optimised</RD_Neuro-optimised.label>
   <RD_Neuro-optimised.description>neuro-optimised</RD_Neuro-optimised.description>
 </LanguageData>

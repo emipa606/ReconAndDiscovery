@@ -24,9 +24,10 @@ internal class RaD_ModSettings : ModSettings
     internal static float QuestRadiationBaseChance = 0.15f;
     internal static float SeraphitesLabBaseChance = 10f;
     internal static float PeaceTalksBaseChance = 1.5f;
+    internal static bool PeaceTalksEnabled;
     internal static bool VerboseLogging;
 
-    public void ChangeDef()
+    public static void ChangeDef()
     {
         ChangeDefPost();
     }
@@ -87,7 +88,7 @@ internal class RaD_ModSettings : ModSettings
                     incidentDef.baseChance = SeraphitesLabBaseChance;
                     break;
                 case "RD_PeaceTalks":
-                    incidentDef.baseChance = PeaceTalksBaseChance;
+                    incidentDef.baseChance = PeaceTalksEnabled ? PeaceTalksBaseChance : 0f;
                     break;
             }
         }
@@ -113,6 +114,7 @@ internal class RaD_ModSettings : ModSettings
         Scribe_Values.Look(ref QuestRadiationBaseChance, "QuestRadiationBaseChance", 0.15f);
         Scribe_Values.Look(ref SeraphitesLabBaseChance, "SeraphitesLabBaseChance", 10f);
         Scribe_Values.Look(ref PeaceTalksBaseChance, "PeaceTalksBaseChance", 1.5f);
+        Scribe_Values.Look(ref PeaceTalksEnabled, "PeaceTalksEnabled");
         Scribe_Values.Look(ref VerboseLogging, "VerboseLogging");
     }
 }

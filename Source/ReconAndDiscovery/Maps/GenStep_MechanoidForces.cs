@@ -8,7 +8,7 @@ namespace ReconAndDiscovery.Maps;
 
 public class GenStep_MechanoidForces : GenStep
 {
-    private FloatRange pointsRange = new FloatRange(450f, 700f);
+    private FloatRange pointsRange = new(450f, 700f);
 
     public override int SeedPart => 339641510;
 

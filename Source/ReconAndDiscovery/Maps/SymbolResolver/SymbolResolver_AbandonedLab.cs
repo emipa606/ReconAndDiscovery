@@ -123,7 +123,6 @@ public class SymbolResolver_AbandonedLab : RimWorld.BaseGen.SymbolResolver
         BaseGen.symbolStack.Push("wireOutline", resolveParams);
         BaseGen.symbolStack.Push("roomWithDoor", resolveParams);
         var resolveParams5 = rp;
-        // resolveParams5.rect = rp.rect.ContractedBy(2);
         resolveParams5.rect = new CellRect(resolveParams5.rect.minX, resolveParams5.rect.minZ, 6, 5);
         resolveParams5.wallStuff = ThingDef.Named("BlocksLimestone");
         resolveParams5.SetCustom("hasDoor", new[]

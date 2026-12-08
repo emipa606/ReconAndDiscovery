@@ -14,12 +14,12 @@ public class JobDriver_ScanAtEmitter : JobDriver
 
     public JobDriver_ScanAtEmitter()
     {
-        rotateToFace = TargetIndex.B;
+        rotateToFace = GraveIndex;
     }
 
-    private Corpse Corpse => (Corpse)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Corpse Corpse => (Corpse)pawn.CurJob.GetTarget(CorpseIndex).Thing;
 
-    private HoloEmitter Emitter => (HoloEmitter)pawn.CurJob.GetTarget(TargetIndex.B).Thing;
+    private HoloEmitter Emitter => (HoloEmitter)pawn.CurJob.GetTarget(GraveIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -28,20 +28,20 @@ public class JobDriver_ScanAtEmitter : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A);
-        yield return Toils_Reserve.Reserve(TargetIndex.B);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
-        yield return Toils_Haul.StartCarryThing(TargetIndex.A);
-        yield return Toils_Haul.CarryHauledThingToCell(TargetIndex.B);
+        yield return Toils_Reserve.Reserve(CorpseIndex);
+        yield return Toils_Reserve.Reserve(GraveIndex);
+        yield return Toils_Goto.GotoThing(CorpseIndex, PathEndMode.ClosestTouch);
+        yield return Toils_Haul.StartCarryThing(CorpseIndex);
+        yield return Toils_Haul.CarryHauledThingToCell(GraveIndex);
         var t2 = Toils_General.Wait(1000);
         t2.AddFailCondition(() => !Emitter.GetComp<CompPowerTrader>().PowerOn);
-        t2 = t2.WithProgressBar(TargetIndex.A, () => (1000f - ticksLeftThisToil) / 1000f);
+        t2 = t2.WithProgressBar(CorpseIndex, () => (1000f - ticksLeftThisToil) / 1000f);
         yield return t2;
         yield return new Toil
         {
             defaultCompleteMode = ToilCompleteMode.Instant,
             initAction = delegate { Emitter.GetComp<CompHoloEmitter>().Scan(Corpse); }
         };
-        yield return Toils_Reserve.Release(TargetIndex.B);
+        yield return Toils_Reserve.Release(GraveIndex);
     }
 }

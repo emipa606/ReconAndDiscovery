@@ -3,6 +3,4 @@
 namespace ReconAndDiscovery;
 
 [StaticConstructorOnStartup]
-public static class AdventuresUtility
-{
-}
+public static class AdventuresUtility;

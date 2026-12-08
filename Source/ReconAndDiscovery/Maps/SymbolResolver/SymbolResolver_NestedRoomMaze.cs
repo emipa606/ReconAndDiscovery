@@ -76,7 +76,7 @@ public class SymbolResolver_NestedRoomMaze : RimWorld.BaseGen.SymbolResolver
         }
     }
 
-    private void MakeRoom(ResolveParams rp)
+    private static void MakeRoom(ResolveParams rp)
     {
         var array = new char[3];
         char[] source =

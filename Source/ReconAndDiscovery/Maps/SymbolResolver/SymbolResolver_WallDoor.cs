@@ -19,14 +19,8 @@ public class SymbolResolver_WallDoor : RimWorld.BaseGen.SymbolResolver
         TryPlaceDoor(randomCell);
     }
 
-    private void TryPlaceDoor(IntVec3 loc)
+    private static void TryPlaceDoor(IntVec3 loc)
     {
         MapGenUtility.PushDoor(loc);
-    }
-
-    private bool IsOutdoorsAt(IntVec3 c)
-    {
-        var map = BaseGen.globalSettings.map;
-        return c.GetRegion(map) != null && c.GetRegion(map).Room.PsychologicallyOutdoors;
     }
 }

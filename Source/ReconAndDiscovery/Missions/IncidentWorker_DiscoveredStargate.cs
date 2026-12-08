@@ -13,9 +13,8 @@ public class IncidentWorker_DiscoveredStargate : IncidentWorker
         return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
     }
 
-    protected List<SitePart> RandomizeSite(Site site, int tile, Faction faction)
+    private static List<SitePart> RandomizeSite(Site site, int tile, Faction faction)
     {
-        // var randomChance = Rand.Value;
         var randomChance = .9;
 
         return randomChance switch

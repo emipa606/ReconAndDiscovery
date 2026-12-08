@@ -11,12 +11,12 @@ public class JobDriver_DiscoverStargates : JobDriver
 
     public JobDriver_DiscoverStargates()
     {
-        rotateToFace = TargetIndex.A;
+        rotateToFace = GateIndex;
     }
 
-    private Building Stargate => (Building)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Building Stargate => (Building)pawn.CurJob.GetTarget(GateIndex).Thing;
 
-    private void TriggerFindStargate()
+    private static void TriggerFindStargate()
     {
         var incidentParms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, Find.World);
         incidentParms.forced = true;
@@ -33,10 +33,10 @@ public class JobDriver_DiscoverStargates : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        yield return Toils_Reserve.Reserve(GateIndex);
+        yield return Toils_Goto.GotoThing(GateIndex, PathEndMode.Touch);
         var t2 = Toils_General.Wait(1000);
-        t2 = t2.WithEffect(EffecterDefOf.Research, TargetIndex.A);
+        t2 = t2.WithEffect(EffecterDefOf.Research, GateIndex);
         var fResearchScore = GetActor().GetStatValue(StatDefOf.ResearchSpeed);
         t2.tickAction = delegate
         {
@@ -49,6 +49,6 @@ public class JobDriver_DiscoverStargates : JobDriver
             EndJobWith(JobCondition.Succeeded);
         };
         yield return t2;
-        yield return Toils_Reserve.Release(TargetIndex.A);
+        yield return Toils_Reserve.Release(GateIndex);
     }
 }

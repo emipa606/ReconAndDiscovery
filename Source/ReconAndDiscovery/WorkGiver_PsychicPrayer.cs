@@ -15,16 +15,16 @@ public class WorkGiver_PsychicPrayer : WorkGiver_Scanner
         return 0f;
     }
 
-    public override bool HasJobOnThing(Pawn pawn, Thing pschicEmanator, bool forced = false)
+    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (pschicEmanator is not Building)
+        if (t is not Building)
         {
             return false;
         }
 
         if (pawn.story.traits.HasTrait(TraitDef.Named("PsychicSensitivity")))
         {
-            return pawn.CanReserveAndReach(pschicEmanator, PathEndMode.Touch, Danger.Some, 1, -1, null, forced);
+            return pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some, 1, -1, null, forced);
         }
 
         JobFailReason.Is("RD_OnlyPsychicCanBroadcast"

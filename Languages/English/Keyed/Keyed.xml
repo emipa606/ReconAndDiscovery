@@ -84,6 +84,7 @@
   <RD_QuestQuakesBaseChance>Quakes From Faulty Generator</RD_QuestQuakesBaseChance>
   <RD_QuestRadiationBaseChance>Radiation Quest</RD_QuestRadiationBaseChance>
   <RD_SeraphitesLabBaseChance>Seraphites Quest</RD_SeraphitesLabBaseChance>
+  <RD_EnablePeaceTalks>Enable Peace Talks</RD_EnablePeaceTalks>
   <RD_PeaceTalksBaseChance>Peace Talks</RD_PeaceTalksBaseChance>
   <RD_VerboseLogging>Verbose logging</RD_VerboseLogging>
   <RD_VerboseLoggingTooltip>Extra logging for debugging</RD_VerboseLoggingTooltip>

@@ -11,13 +11,13 @@ namespace ReconAndDiscovery.Missions;
 
 public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
 {
-    private static readonly List<Thing> tmpRewards = new();
+    private static readonly List<Thing> tmpRewards = [];
+
+    private Faction DownedFaction;
 
     private bool active;
 
-    public Faction DownedFaction;
-
-    private List<Pawn> injured = new();
+    private List<Pawn> injured = [];
 
     public int maxPawns;
 
@@ -77,14 +77,7 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
         var num = (from p in injured
             where !p.Dead && p.RaceProps.Humanlike
             select p).Count();
-        var giveTech = false;
-        if (num - maxPawns == 0)
-        {
-            if (Rand.Value < 0.1 * num)
-            {
-                giveTech = true;
-            }
-        }
+        var giveTech = num - maxPawns == 0 && Rand.Value < 0.1 * num;
 
         var num2 = (from p in injured
             where !p.Dead && p.RaceProps.Humanlike && p.Faction != Faction.OfPlayer
@@ -115,14 +108,16 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
 
         if (injured.NullOrEmpty())
         {
-            injured = (from p in mapParent.Map.mapPawns.AllPawns
+            injured =
+            [
+                .. from p in mapParent.Map.mapPawns.AllPawns
                 where p.Faction == DownedFaction && p.RaceProps.Humanlike
-                select p).ToList();
+                select p
+            ];
             RaD_Mod.LogMessage($"Found {injured.Count} injured pawns from the {DownedFaction.Name}");
         }
         else
         {
-            // RaD_Mod.LogMessage($"Active with {injured.Count} in list and max of {maxPawns}.");
             foreach (var pawn in injured)
             {
                 if (pawn.Dead || pawn.Downed || pawn.GetLord() != null)
@@ -142,7 +137,7 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
         }
     }
 
-    private ThingDef RandomHiTechReward()
+    private static ThingDef RandomHiTechReward()
     {
         var value = Rand.Value;
 
@@ -179,7 +174,7 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
                 }
 
                 lord.Notify_PawnLost(pawn, PawnLostCondition.ExitedMap);
-                pawn.ClearMind();
+                pawn.ClearMind_NewTemp();
             }
 
             Messages.Message("MessageYouHaveToReformCaravanNow".Translate(),
@@ -205,7 +200,6 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
         {
             if (list2.Any(x => CaravanUtility.IsOwner(x, Faction.OfPlayer)))
             {
-                //TODO: check if it works
                 CaravanExitMapUtility.ExitMapAndCreateCaravan(list2, Faction.OfPlayer,
                     mapParent.Tile, mapParent.Tile, mapParent.Tile, false);
                 Messages.Message("MessageReformedCaravan".Translate(),
@@ -220,9 +214,8 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
                 }
 
                 Find.LetterStack.ReceiveLetter("RD_LetterLabelPawnsLostDueToMapCountdown".Translate(),
-                    "RD_LetterPawnsLostDueToMapCountdown".Translate([
-                        stringBuilder.ToString().TrimEndNewlines()
-                    ]), LetterDefOf.ThreatSmall, new GlobalTargetInfo(mapParent.Tile));
+                    "RD_LetterPawnsLostDueToMapCountdown".Translate(stringBuilder.ToString().TrimEndNewlines()),
+                    LetterDefOf.ThreatSmall, new GlobalTargetInfo(mapParent.Tile));
             }
 
             list2.Clear();
@@ -236,7 +229,7 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
         string text = "RD_GratefulSurvivors".Translate();
         string
             text2 = "RD_GratefulSurvivorsDesc"
-                .Translate(); //"The survivors of the crash are very thankful for your help, and have send some supplies as a gesture of gratitude.";
+                .Translate();
         if (giveTech)
         {
             ThingDef.Named("Gun_ChargeRifle");
@@ -249,7 +242,7 @@ public class QuestComp_MedicalEmergency : WorldObjectComp, IThingHolder
 
             rewards.TryAdd(ThingMaker.MakeThing(thingDef, stuff));
             text2 = "RD_GratefulSurvivorsAmazedDesc"
-                .Translate(); //"The survivors of the crash are amazed by your rapid and professional emergency medical response, thanks to which no-one died. In gratitude, they have included a special system removed form the wreck.";
+                .Translate();
         }
 
         Find.LetterStack.ReceiveLetter(text, text2, LetterDefOf.PositiveEvent);

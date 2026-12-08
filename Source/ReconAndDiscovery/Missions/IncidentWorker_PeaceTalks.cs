@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using ExpandedIncidents.Settings;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -10,10 +11,11 @@ public class IncidentWorker_PeaceTalks : IncidentWorker
 {
     protected override bool CanFireNowSub(IncidentParms parms)
     {
-        return base.CanFireNowSub(parms) && TileFinder.TryFindNewSiteTile(out _);
+        return RaD_ModSettings.PeaceTalksEnabled && base.CanFireNowSub(parms) &&
+               TileFinder.TryFindNewSiteTile(out _);
     }
 
-    private bool TryFindFaction(out Faction faction, Predicate<Faction> validator)
+    private static bool TryFindFaction(out Faction faction, Predicate<Faction> validator)
     {
         faction = null;
         var list = Find.FactionManager.AllFactionsVisible.ToList();

@@ -4,7 +4,7 @@ using Verse;
 namespace ReconAndDiscovery.DefOfs;
 
 [DefOf]
-public class Sounds
+public static class Sounds
 {
     public static SoundDef EnergyShield_Broken;
 }

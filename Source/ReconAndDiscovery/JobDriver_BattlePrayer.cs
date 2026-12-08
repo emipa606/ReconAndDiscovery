@@ -10,10 +10,10 @@ public class JobDriver_BattlePrayer : JobDriver
 
     public JobDriver_BattlePrayer()
     {
-        rotateToFace = TargetIndex.A;
+        rotateToFace = GateIndex;
     }
 
-    private Building Building => (Building)pawn.CurJob.GetTarget(TargetIndex.A).Thing;
+    private Building Building => (Building)pawn.CurJob.GetTarget(GateIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
@@ -22,8 +22,8 @@ public class JobDriver_BattlePrayer : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        yield return Toils_Reserve.Reserve(TargetIndex.A, 4, 0);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        yield return Toils_Reserve.Reserve(GateIndex, 4, 0);
+        yield return Toils_Goto.GotoThing(GateIndex, PathEndMode.Touch);
         var t2 = Toils_General.Wait(10000);
         t2.tickAction = delegate
         {
@@ -33,6 +33,6 @@ public class JobDriver_BattlePrayer : JobDriver
             }
         };
         yield return t2;
-        yield return Toils_Reserve.Release(TargetIndex.A);
+        yield return Toils_Reserve.Release(GateIndex);
     }
 }

@@ -32,7 +32,7 @@ public class Alert_OverfullNitrolope : Alert
         return OverfullNitralope() != null;
     }
 
-    private Pawn OverfullNitralope()
+    private static Pawn OverfullNitralope()
     {
         var maps = Find.Maps;
         foreach (var map in maps)

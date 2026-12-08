@@ -2,6 +2,4 @@
 
 namespace ReconAndDiscovery;
 
-public class AdventureWorker : IncidentWorker
-{
-}
+public class AdventureWorker : IncidentWorker;
